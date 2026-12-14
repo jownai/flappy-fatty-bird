@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://hrag5sdflkl4"]
+
+[ext_resource type="Texture2D" uid="uid://j2xwy6jlllxd" path="res://restart flappy-pixilart.png" id="1_qx6po"]
+[ext_resource type="Script" uid="uid://d2ajxytl1o1lk" path="res://flappy/button.gd" id="2_qx6po"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wp5od"]
+texture = ExtResource("1_qx6po")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kvh76"]
+texture = ExtResource("1_qx6po")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bhuw3"]
+texture = ExtResource("1_qx6po")
+
+[node name="Button" type="Button" unique_id=1212375122]
+z_index = 5
+offset_left = 245.0
+offset_top = 389.0
+offset_right = 628.0
+offset_bottom = 500.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_wp5od")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kvh76")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bhuw3")
+action_mode = 0
+script = ExtResource("2_qx6po")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://caweogxrsh6b5"]
+
+[ext_resource type="Script" uid="uid://cfrlx5guqcwpi" path="res://flappy/pipes.gd" id="1_mk8y8"]
+[ext_resource type="Texture2D" uid="uid://c2w4mfdojfuof" path="res://flappy pipe-pixilart.png" id="1_w4dwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp5od"]
+size = Vector2(119, 815)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k56px"]
+size = Vector2(125, 1030)
+
+[node name="pipes" type="Area2D" unique_id=2123887803 groups=["pipess"]]
+z_index = 2
+position = Vector2(-290.385, 0)
+collision_layer = 3
+script = ExtResource("1_mk8y8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=350649937]
+position = Vector2(0, -600)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_w4dwl")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=93994846]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_w4dwl")
+offset = Vector2(0, 1250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2069055880]
+position = Vector2(-3, -608)
+shape = SubResource("RectangleShape2D_wp5od")
+debug_color = Color(0.4557346, 0.49882656, 0.8529032, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1220929997]
+position = Vector2(0, 738)
+shape = SubResource("RectangleShape2D_k56px")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
